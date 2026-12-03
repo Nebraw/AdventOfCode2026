@@ -60,7 +60,7 @@ fn part2(line: &str, matrix: [[usize; 6]; 6]) {
     println!("Total distance: {}", total);
 }
 
-pub fn execute() {
+pub fn solve() {
     let matrix = matrix_distance();
     if let Ok(lines) = read_lines("./src/day2/day2.txt") {
         for line in lines.map_while(Result::ok) {

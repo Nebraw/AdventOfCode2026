@@ -4,7 +4,7 @@ use std::fs::File;
 use std::io::{self, BufRead};
 use std::path::Path;
 
-pub fn execute() {
+pub fn solve() {
     // File hosts.txt must exist in the current path
     /*
     if !dict.contains_key(&line) {

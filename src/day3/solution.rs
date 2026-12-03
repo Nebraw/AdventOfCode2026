@@ -15,7 +15,6 @@ fn build_forest(line: String, matrix: &mut Vec<Vec<usize>>) {
     matrix.push(row);
 }
 
-
 fn is_tree(x: isize, y: isize, matrix: &Vec<Vec<usize>>) -> bool {
     let n = matrix.len() as isize;
     x >= 0 && y >= 0 && x < n && y < n && matrix[x as usize][y as usize] == 1
@@ -46,7 +45,6 @@ fn compute_rotated_square(i: usize, j: usize, matrix: &Vec<Vec<usize>>) -> usize
     let mut nb_square = 0;
     for k in 0..n {
         for l in 1..n {
-            //v_y = k, v_x = l
             if is_tree(i + k, j + l, matrix)
                 && is_tree(i + k - l, j + l + k, matrix)
                 && is_tree(i - l, j + k, matrix)
@@ -85,7 +83,7 @@ fn part1(matrix: &Vec<Vec<usize>>) {
     println!("number of square in the matrix: {}", nbsquare);
 }
 
-pub fn execute() {
+pub fn solve() {
     let mut matrix: Vec<Vec<usize>> = Vec::new();
     if let Ok(lines) = read_lines("./src/day3/day3.txt") {
         for line in lines.map_while(Result::ok) {

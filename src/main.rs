@@ -3,7 +3,7 @@ mod day2;
 mod day3;
 
 fn main() {
-    day1::solution::execute();
-    day2::solution::execute();
-    day3::solution::execute();
+    day1::solution::solve();
+    day2::solution::solve();
+    day3::solution::solve();
 }
