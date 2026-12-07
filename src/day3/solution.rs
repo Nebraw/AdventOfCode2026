@@ -6,7 +6,7 @@ fn build_forest(line: String, matrix: &mut Vec<Vec<usize>>) {
     let mut row = Vec::new();
     for i in 0..line.len() {
         let c = line.chars().nth(i).unwrap();
-        if c == '#'{
+        if c == '#' {
             row.push(1);
         } else {
             row.push(0);
@@ -28,15 +28,12 @@ fn compute_square(i: usize, j: usize, matrix: &Vec<Vec<usize>>) -> usize {
         if k + j >= n || k + i >= n {
             break;
         }
-        if is_tree(i, j + k, matrix)
-                && is_tree(i + k, j, matrix)
-                && is_tree(i + k, j + k, matrix)
-            {
-                nb_square += 1;
-            }
+        if is_tree(i, j + k, matrix) && is_tree(i + k, j, matrix) && is_tree(i + k, j + k, matrix) {
+            nb_square += 1;
+        }
     }
-    
-    return nb_square
+
+    return nb_square;
 }
 
 fn compute_rotated_square(i: usize, j: usize, matrix: &Vec<Vec<usize>>) -> usize {
@@ -53,7 +50,7 @@ fn compute_rotated_square(i: usize, j: usize, matrix: &Vec<Vec<usize>>) -> usize
             }
         }
     }
-    return nb_square
+    return nb_square;
 }
 
 fn part2(matrix: Vec<Vec<usize>>) {
@@ -65,7 +62,7 @@ fn part2(matrix: Vec<Vec<usize>>) {
                 nbsquare += compute_rotated_square(i, j, &matrix);
             }
         }
-    } 
+    }
     println!("number of square in the matrix: {}", nbsquare);
 }
 
@@ -79,7 +76,7 @@ fn part1(matrix: &Vec<Vec<usize>>) {
                 nbsquare += compute_square(i, j, &matrix);
             }
         }
-    } 
+    }
     println!("number of square in the matrix: {}", nbsquare);
 }
 

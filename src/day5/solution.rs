@@ -38,23 +38,20 @@ fn parse_line(line: &str) -> Vec<Button> {
     line.split_whitespace().map(parse_button).collect()
 }
 
-fn append(a:u64, b:u64) -> u64{
-    return b * 10 + a; 
+fn append(a: u64, b: u64) -> u64 {
+    return b * 10 + a;
 }
 
-fn multiply(a:u64, b:u64) -> u64{
-    return b * a; 
+fn multiply(a: u64, b: u64) -> u64 {
+    return b * a;
 }
 
-fn divide(a:u64, b:u64) -> u64{
-    return b / a; 
+fn divide(a: u64, b: u64) -> u64 {
+    return b / a;
 }
 
 fn replace(from: &str, to: &str, value: u64) -> u64 {
-    value.to_string()
-         .replace(from, to)
-         .parse()
-         .unwrap()
+    value.to_string().replace(from, to).parse().unwrap()
 }
 
 fn octal(mut value: u64) -> u64 {
@@ -63,11 +60,11 @@ fn octal(mut value: u64) -> u64 {
         total += value % 8 * p;
         value /= 8;
         p *= 10;
-    }                
-    return total
+    }
+    return total;
 }
 
-fn backspace(value:u64) -> u64{
+fn backspace(value: u64) -> u64 {
     return value / 10;
 }
 
